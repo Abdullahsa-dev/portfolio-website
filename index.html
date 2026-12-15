@@ -255,7 +255,7 @@ body{margin:0}
       <h2 style="margin: 0 0 16px; font-weight: 600; font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -0.045em;">{{ t3.hA }}<span class="outline">{{ t3.hB }}</span></h2>
       <p style="margin: 0 0 48px; font-size: 20px; color: var(--mute); max-width: 560px;">{{ t3.sub }}</p>
       <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;">
-        <figure class="card tilt reveal" style="grid-column: span 8; margin: 0; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column;"><div style="overflow: hidden; background: #0B0D0B;"><img class="shot" src="./uploads/3d/render-river-island.webp" alt="{{ t3.islandAlt }}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;"></div><div style="padding: 18px 22px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">{{ t3.islandT }}</span><span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--mute);">{{ t3.islandM }}</span></div></figure>
+        <figure class="card reveal" style="grid-column: span 8; margin: 0; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column;"><div style="position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 45%, #183a1c, #070907 72%);"><sc-if value="{{ show3dI }}" hint-placeholder-val="{{ false }}"><model-viewer src="{{ islandSrc }}" alt="{{ t3.islandAlt }}" camera-controls="" auto-rotate="" auto-rotate-delay="0" rotation-per-second="14deg" shadow-intensity="1.2" exposure="0.62" tone-mapping="agx" interaction-prompt="none" camera-orbit="35deg 58deg 16m" field-of-view="30deg" style="position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent;"></model-viewer></sc-if><sc-if value="{{ show3dIPoster }}" hint-placeholder-val="{{ true }}"><img class="shot" src="./uploads/3d/render-river-island.webp" alt="{{ t3.islandAlt }}" loading="lazy" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;"><div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; background: linear-gradient(to top, rgba(7,9,7,.85), transparent);"><button type="button" class="pill" onClick="{{ load3dI }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: none; background: var(--accent); color: var(--onaccent); font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12l8.5-4.7M12 12v9.5M12 12L3.5 7.3"/></svg>{{ t3.viewBtn }}</button><sc-if value="{{ no3dI }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #EDEFE9;">{{ t3.viewHint }}</span></sc-if></div></sc-if></div><div style="padding: 18px 22px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">{{ t3.islandT }}</span><span style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--mute);">{{ islandMeta }}</span></div></figure>
         <div class="card reveal" style="grid-column: span 4; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column;">
           <div style="position: relative; flex: 1; min-height: 320px; background: radial-gradient(circle at 50% 40%, #2a2410, #070907 70%);">
             <sc-if value="{{ show3d }}" hint-placeholder-val="{{ false }}">
@@ -434,6 +434,7 @@ const T3 = { en: {nav: "3D", ey: "02 — 3D work", hA: "Made in ", hB: "Blender"
  ar: {nav: "ثلاثي الأبعاد", ey: "02 — أعمال ثلاثية الأبعاد", hA: "صُنع في ", hB: "Blender", sub: "مشاهد ومجسّمات وإضاءة صنعتها في Blender.", islandT: "جزيرة نهرية منخفضة المضلعات", islandM: "Blender · المشهد والخامات والإضاءة", islandAlt: "جزيرة منخفضة المضلعات فيها نهر وأشجار وصخور بإضاءة ليلية", candleT: "شمعة ذائبة", candleM: "Blender · النمذجة والخامات والإضاءة", candleAlt: "تصيير لشمعة صفراء ذائبة يسيل منها الشمع", setupT: "إعداد إضاءة الشمعة", setupM: "Blender 5.3 · أضواء موجّهة ومنظور الكاميرا", setupAlt: "نافذة Blender تعرض مشهد الشمعة وإعدادات الضوء الموجّه", viewT: "الشمعة الذائبة بثلاثة أبعاد", viewM: "اسحب للتدوير · مرّر للتكبير", viewBtn: "دوّرها بثلاثة أبعاد", viewHint: "العارض ثلاثي الأبعاد يعمل في الموقع المنشور."} };
 const MODEL_JS = './vendor/model-viewer.min.js';
 const MODEL_SRC = './uploads/3d/candle.glb';
+const ISLAND_SRC = './uploads/3d/river-island.glb';
 const FILTER_AR = { 'All': 'الكل', 'AI / ML': 'ذكاء اصطناعي', 'Game Dev': 'تطوير ألعاب' };
 class Component extends DCLogic {
   state = { dark: null, filter: 'All', typed: '', r: 0, count: 0, rx: 0, ry: 0, sending: false, sent: false, lang: 'en', swap: '' };
@@ -506,6 +507,14 @@ class Component extends DCLogic {
       this.t = setTimeout(() => { this.setState({ typed: '', r: this.state.r + 1 }); this.tick(); }, 1800);
     }
   }
+  open3d(src, on, no) {
+    if (!MODEL_JS || !src) { this.setState({ [no]: true }); return; }
+    if (typeof customElements !== 'undefined' && !customElements.get('model-viewer') && !document.querySelector('script[data-mv]')) {
+      const sc = document.createElement('script'); sc.type = 'module'; sc.src = MODEL_JS; sc.setAttribute('data-mv', ''); document.head.appendChild(sc);
+    }
+    this.setState({ [on]: true });
+  }
+
   renderVals() {
     const dark = this.state.dark ?? (this.props.dark ?? true);
     const filter = this.state.filter;
@@ -539,13 +548,13 @@ class Component extends DCLogic {
       show3dPoster: !this.state.show3d,
       no3d: !!this.state.no3d,
       modelSrc: MODEL_SRC,
-      load3d: () => {
-        if (!MODEL_JS || !MODEL_SRC) { this.setState({ no3d: true }); return; }
-        if (typeof customElements !== 'undefined' && !customElements.get('model-viewer')) {
-          const sc = document.createElement('script'); sc.type = 'module'; sc.src = MODEL_JS; document.head.appendChild(sc);
-        }
-        this.setState({ show3d: true });
-      },
+      load3d: () => this.open3d(MODEL_SRC, 'show3d', 'no3d'),
+      show3dI: !!this.state.show3dI,
+      show3dIPoster: !this.state.show3dI,
+      no3dI: !!this.state.no3dI,
+      islandSrc: ISLAND_SRC,
+      islandMeta: this.state.show3dI ? (ar ? T3.ar : T3.en).viewM : (ar ? T3.ar : T3.en).islandM,
+      load3dI: () => this.open3d(ISLAND_SRC, 'show3dI', 'no3dI'),
       cs: ar ? CS.ar : CS.en,
       caseOpen: !!this.state.caseOpen,
       openCase: () => this.setState({ caseOpen: true }),
