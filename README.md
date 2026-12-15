@@ -1,32 +1,31 @@
 # ASA.DEV — Personal Portfolio
 
-A bilingual (English/Arabic) personal portfolio website with a retro pixel-art aesthetic, built to showcase projects in Game Development and Artificial Intelligence.
+A bilingual (English/Arabic) personal portfolio website with a modern dark-first, 3D-inspired design, built to showcase work in 3D Modeling, Game Development and Artificial Intelligence.
 
 🔗 **Live site:** [asadev-portfolio.vercel.app](https://asadev-portfolio.vercel.app)
 
 ## About
 
-This portfolio belongs to **Abdullah Alhamed**, an Information Systems student at King Abdulaziz University with a focus on Game Development and AI.
+This portfolio belongs to **Abdullah Alhamed**, an Information Systems student at King Abdulaziz University working on 3D Modeling, Game Development and AI.
 
 ## Features
 
-- 🌐 Bilingual — toggle between English and Arabic (full RTL support)
-- 🌓 Light/dark theme toggle
-- 🎮 Pixel-art / retro terminal visual style
-- 📂 Projects archive with category filtering (Game Dev, AI/ML, Cybersecurity)
-- 🎓 Academic record section
-- ✉️ Working contact form
-- 📱 Fully responsive design
+- 🌐 Bilingual: switch between English and Arabic (full RTL layout) with a smooth transition
+- 🌓 Light/dark theme switch
+- 🧊 3D-inspired visuals: viewport-style portrait card, perspective grid, background icons that react to the cursor
+- 📂 Project archive with category filters and an in-page Al-Balad case study
+- ✉️ Contact form via FormSubmit that shows a real error if sending fails
+- 🔒 Privacy note: no cookies, no ads, no tracking
+- 📱 Responsive layout for phones and tablets
 
 ## Tech Stack
 
 - HTML, CSS, JavaScript
-- Google Fonts (Press Start 2P, Space Mono)
+- Google Fonts (Space Grotesk, Space Mono, IBM Plex Sans Arabic)
 - Deployed on [Vercel](https://vercel.com)
 
 ## Project Structure
 ├── index.html # Main site file
-├── image-slot.js # Design-tool component (dev use only)
 ├── support.js
 ├── uploads/ # Site images
 └── README.md
