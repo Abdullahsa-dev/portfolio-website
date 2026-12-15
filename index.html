@@ -335,7 +335,7 @@ body{margin:0}
         <h2 style="margin: 0 0 24px; font-weight: 600; font-size: clamp(52px, 6vw, 96px); line-height: 0.95; letter-spacing: -0.05em;">{{ t.ctA }}<br><span class="outline">{{ t.ctB }}</span></h2>
         <p style="margin: 0 0 36px; max-width: 480px; font-size: 20px; color: var(--mute);">{{ t.ctLead }}</p>
         <div style="display: flex; flex-direction: column; max-width: 520px;">
-          <a href="mailto:aalhamed.is.sa@gmail.com" class="row" style="display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-top: 1px solid var(--line); font-weight: 600; font-size: 24px; letter-spacing: -0.02em;"><span>{{ t.email }}</span><span class="arr">→</span></a>
+          <a href="mailto:aalhamed.is.sa@gmail.com" onClick="{{ copyEmail }}" class="row" style="display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-top: 1px solid var(--line); font-weight: 600; font-size: 24px; letter-spacing: -0.02em;"><span aria-live="polite">{{ emailLabel }}</span><span class="arr">→</span></a>
           <a href="https://github.com/Abdullahsa-dev" class="row" style="display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-top: 1px solid var(--line); font-weight: 600; font-size: 24px; letter-spacing: -0.02em;"><span>GitHub</span><span class="arr">→</span></a>
           <a href="https://www.linkedin.com/in/abdullah-alhamed-b7232b373" class="row" style="display: flex; justify-content: space-between; align-items: center; min-height: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; font-size: 24px; letter-spacing: -0.02em;"><span>LinkedIn</span><span class="arr">→</span></a>
         </div>
@@ -548,6 +548,11 @@ class Component extends DCLogic {
       show3dPoster: !this.state.show3d,
       no3d: !!this.state.no3d,
       modelSrc: MODEL_SRC,
+      emailLabel: this.state.copied ? (ar ? 'تم نسخ البريد ✓' : 'Email copied ✓') : t.email,
+      copyEmail: () => {
+        try { if (navigator.clipboard) navigator.clipboard.writeText('aalhamed.is.sa@gmail.com').catch(() => {}); } catch (e) {}
+        clearTimeout(this.ct); this.setState({ copied: true }); this.ct = setTimeout(() => this.setState({ copied: false }), 2500);
+      },
       load3d: () => this.open3d(MODEL_SRC, 'show3d', 'no3d'),
       show3dI: !!this.state.show3dI,
       show3dIPoster: !this.state.show3dI,
