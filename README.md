@@ -13,6 +13,7 @@ This portfolio belongs to **Abdullah Alhamed**, an Information Systems student a
 - 🌐 Bilingual: switch between English and Arabic (full RTL layout) with a smooth transition
 - 🌓 Light/dark theme switch
 - 🧊 3D-inspired visuals: viewport-style portrait card, perspective grid, background icons that react to the cursor
+- 🧊 3D work gallery with an interactive candle model (Google model-viewer, bundled in `vendor/`, loads only when you press "Rotate in 3D")
 - 📂 Project archive with category filters and an in-page Al-Balad case study
 - ✉️ Contact form via FormSubmit that shows a real error if sending fails
 - 🔒 Privacy note: no cookies, no ads, no tracking
